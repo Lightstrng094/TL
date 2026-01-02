@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Mời - Skillcetera Gala 2025: Round 4 & Year End Party</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            cursor: default;
+        }
+        
+        /* Canvas cho pháo hoa chính */
+        #fireworksCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        /* Overlay pháo hoa mờ nền */
+        .fireworks-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(233, 30, 99, 0.03) 0%, rgba(233, 30, 99, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+        
+        /* Kim tuyến bay */
+        .glitter-particle {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle at 30% 30%, #E91E63, #C2185B);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 2;
+            animation: glitterFloat 8s infinite linear;
+            box-shadow: 0 0 10px rgba(233, 30, 99, 0.7);
+        }
+        
+        @keyframes glitterFloat {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Container chính */
+        .main-container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            position: relative;
+            z-index: 3;
+        }
+        
+        /* Thiệp mời chính - Hiệu ứng 3D nổi */
+        .invitation-card {
+            width: 100%;
+            max-width: 550px;
+            background: white;
+            border-radius: 30px;
+            padding: 50px 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 30px 80px rgba(233, 30, 99, 0.15),
+                0 10px 30px rgba(0, 0, 0, 0.05),
+                0 0 0 1px rgba(233, 30, 99, 0.1),
+                inset 0 0 30px rgba(233, 30, 99, 0.05);
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            cursor: grab;
+        }
+        
+        .invitation-card:active {
+            cursor: grabbing;
+        }
+        
+        .invitation-card:hover {
+            transform: translateY(-15px) rotateX(2deg) rotateY(-1deg);
+            box-shadow: 
+                0 40px 100px rgba(233, 30, 99, 0.25),
+                0 15px 40px rgba(0, 0, 0, 0.08),
+                0 0 0 1px rgba(233, 30, 99, 0.2),
+                inset 0 0 40px rgba(233, 30, 99, 0.08);
+        }
+        
+        /* Hiệu ứng viền hồng đậm ánh kim */
+        .pink-dark-border-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, 
+                #E91E63, #C2185B, #E91E63, #C2185B, #E91E63);
+            background-size: 200% 100%;
+            animation: borderFlow 3s infinite linear;
+            border-radius: 30px 30px 0 0;
+        }
+        
+        @keyframes borderFlow {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        /* Hoa văn trang trí góc - Phiên bản hoa đào với hồng đậm */
+        .corner-decoration {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+        
+        .corner-top-left {
+            top: 20px;
+            left: 20px;
+            border-top: 3px solid #E91E63;
+            border-left: 3px solid #E91E63;
+            border-radius: 15px 0 0 0;
+        }
+        
+        .corner-top-right {
+            top: 20px;
+            right: 20px;
+            border-top: 3px solid #E91E63;
+            border-right: 3px solid #E91E63;
+            border-radius: 0 15px 0 0;
+        }
+        
+        .corner-bottom-left {
+            bottom: 20px;
+            left: 20px;
+            border-bottom: 3px solid #E91E63;
+            border-left: 3px solid #E91E63;
+            border-radius: 0 0 0 15px;
+        }
+        
+        .corner-bottom-right {
+            bottom: 20px;
+            right: 20px;
+            border-bottom: 3px solid #E91E63;
+            border-right: 3px solid #E91E63;
+            border-radius: 0 0 15px 0;
+        }
+        
+        /* Hiệu ứng hoa đào trang trí */
+        .peach-blossom-decoration {
+            position: absolute;
+            font-size: 1.2rem;
+            color: rgba(233, 30, 99, 0.3);
+            z-index: 0;
+            pointer-events: none;
+            animation: blossomFloat 8s infinite;
+        }
+        
+        @keyframes blossomFloat {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.3;
+            }
+            50% { 
+                transform: translateY(-15px) rotate(10deg);
+                opacity: 0.8;
+            }
+        }
+        
+        /* Header */
+        .card-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #880E4F 0%, #E91E63 50%, #C2185B 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+            margin: 20px 0;
+            text-shadow: 0 5px 15px rgba(233, 30, 99, 0.2);
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .main-title:hover {
+            transform: scale(1.05);
+        }
+        
+        .main-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #E91E63, transparent);
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 30px;
+        }
+        
+        .year-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #E91E63, #C2185B);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Phần nội dung */
+        .content-section {
+            margin: 35px 0;
+        }
+        
+        .recipient {
+            font-size: 1.8rem;
+            color: #222;
+            margin-bottom: 30px;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, 
+                rgba(233, 30, 99, 0.08) 0%, 
+                rgba(233, 30, 99, 0.03) 100%);
+            border-radius: 15px;
+            border-left: 5px solid #E91E63;
+            border-right: 5px solid #E91E63;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .recipient:hover {
+            background: linear-gradient(135deg, 
+                rgba(233, 30, 99, 0.15) 0%, 
+                rgba(233, 30, 99, 0.08) 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(233, 30, 99, 0.15);
+        }
+        
+        .recipient-name {
+            color: #880E4F;
+            font-weight: 700;
+        }
+        
+        .message {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: #444;
+            text-align: justify;
+        }
+        
+        /* Phần sự kiện nổi bật */
+        .event-highlight {
+            background: linear-gradient(135deg, 
+                rgba(233, 30, 99, 0.05) 0%, 
+                rgba(194, 24, 91, 0.1) 100%);
+            border-radius: 20px;
+            padding: 35px;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(233, 30, 99, 0.2);
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+        
+        .event-highlight:hover {
+            transform: scale(1.02);
+            border-color: #E91E63;
+            box-shadow: 0 15px 35px rgba(233, 30, 99, 0.2);
+        }
+        
+        .event-highlight::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, 
+                #E91E63, #C2185B, #E91E63);
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .event-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #880E4F, #E91E63);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .event-tagline {
+            font-size: 1.2rem;
+            color: #666;
+            font-style: italic;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+        
+        /* Chi tiết sự kiện */
+        .event-details {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(233, 30, 99, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .detail-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(233, 30, 99, 0.1), 
+                transparent);
+            transition: left 0.7s;
+        }
+        
+        .detail-item:hover::before {
+            left: 100%;
+        }
+        
+        .detail-item:hover {
+            transform: translateY(-8px);
+            border-color: #E91E63;
+            box-shadow: 0 15px 30px rgba(233, 30, 99, 0.15);
+        }
+        
+        .detail-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #E91E63, #C2185B);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 20px;
+            font-size: 1.8rem;
+            color: white;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .detail-item:hover .detail-icon {
+            transform: rotate(15deg) scale(1.1);
+            background: linear-gradient(135deg, #C2185B, #E91E63);
+        }
+        
+        .detail-text {
+            flex: 1;
+        }
+        
+        .detail-label {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+        
+        .detail-value {
+            font-size: 1.3rem;
+            color: #222;
+            font-weight: 700;
+        }
+        
+        /* Phần tin nhắn cuối */
+        .closing-message {
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, 
+                rgba(233, 30, 99, 0.05) 0%, 
+                rgba(194, 24, 91, 0.08) 100%);
+            border-radius: 20px;
+            border: 1px solid rgba(233, 30, 99, 0.2);
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .closing-message:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(233, 30, 99, 0.15);
+        }
+        
+        .closing-text {
+            font-size: 1.3rem;
+            color: #555;
+            font-style: italic;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .highlight-text {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #880E4F, #E91E63);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-top: 15px;
+        }
+        
+        /* Footer */
+        .card-footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(233, 30, 99, 0.2);
+            position: relative;
+        }
+        
+        .footer-text {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+        
+        .club-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #880E4F 0%, #E91E63 50%, #C2185B 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-shadow: 0 5px 15px rgba(233, 30, 99, 0.2);
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .club-name:hover {
+            transform: scale(1.05);
+        }
+        
+        .club-name::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #E91E63, transparent);
+        }
+        
+        /* Nút âm thanh đơn giản */
+        .sound-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #E91E63, #C2185B);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            color: white;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(233, 30, 99, 0.5);
+            transition: all 0.3s;
+            border: 3px solid white;
+        }
+        
+        .sound-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(233, 30, 99, 0.7);
+        }
+        
+        /* Nút Confetti đơn giản */
+        .confetti-toggle {
+            position: fixed;
+            bottom: 105px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #9C27B0, #E91E63);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            color: white;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(156, 39, 176, 0.5);
+            transition: all 0.3s;
+            border: 3px solid white;
+        }
+        
+        .confetti-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(156, 39, 176, 0.7);
+        }
+        
+        /* Hiệu ứng mở đầu */
+        .intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeOut 1.5s forwards;
+            animation-delay: 1.5s;
+        }
+        
+        .intro-content {
+            text-align: center;
+        }
+        
+        .intro-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            background: linear-gradient(135deg, #880E4F 0%, #E91E63 50%, #C2185B 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            text-shadow: 0 10px 20px rgba(233, 30, 99, 0.3);
+            animation: titleAppear 1s ease-out;
+        }
+        
+        @keyframes titleAppear {
+            0% { 
+                opacity: 0; 
+                transform: translateY(50px) scale(0.8);
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .invitation-card {
+                padding: 35px 25px;
+                max-width: 95%;
+            }
+            
+            .main-title, .club-name {
+                font-size: 2.8rem;
+            }
+            
+            .intro-title {
+                font-size: 3rem;
+            }
+            
+            .recipient {
+                font-size: 1.5rem;
+            }
+            
+            .event-title {
+                font-size: 1.8rem;
+            }
+            
+            .detail-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .detail-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .sound-toggle,
+            .confetti-toggle {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+            
+            .confetti-toggle {
+                bottom: 85px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="fireworksCanvas"></canvas>
+    
+    <div class="fireworks-overlay"></div>
+    
+    <div class="sound-toggle" id="soundToggle">
+        <i class="fas fa-volume-up"></i>
+    </div>
+    
+    <div class="confetti-toggle" id="confettiToggle">
+        <i class="fas fa-birthday-cake"></i>
+    </div>
+    
+    <div class="intro-overlay">
+        <div class="intro-content">
+            <div class="intro-title">SKILLCETERA 2025</div>
+            <div style="color: #666; font-size: 1.2rem; letter-spacing: 4px;">YEAR END GALA</div>
+        </div>
+    </div>
+    
+    <div class="main-container">
+        <div class="invitation-card" id="invitationCard">
+            <div class="pink-dark-border-effect"></div>
+            
+            <div class="corner-decoration corner-top-left"></div>
+            <div class="corner-decoration corner-top-right"></div>
+            <div class="corner-decoration corner-bottom-left"></div>
+            <div class="corner-decoration corner-bottom-right"></div>
+            
+            <div class="peach-blossom-decoration" style="top: 15%; left: 10%;">🌸</div>
+            <div class="peach-blossom-decoration" style="top: 20%; right: 8%; animation-delay: 1s;">💮</div>
+            <div class="peach-blossom-decoration" style="bottom: 25%; left: 7%; animation-delay: 2s;">🌺</div>
+            <div class="peach-blossom-decoration" style="bottom: 15%; right: 12%; animation-delay: 3s;">🌷</div>
+            
+            <div class="card-header">
+                <div class="subtitle">THIỆP MỜI THAM DỰ</div>
+                <div class="main-title" id="mainTitle">GALA DINNER</div>
+                <div style="color: #888; font-size: 1.1rem; letter-spacing: 3px;">ROUND 4 & YEAR END PARTY</div>
+                <div class="year-badge">2025 EDITION</div>
+            </div>
+            
+            <div class="content-section">
+                <div class="recipient" id="recipient">
+                    KÍNH GỬI: <span class="recipient-name">CHỊ THUỲ LINH</span>
+                </div>
+                
+                <div class="message">
+                    Một năm hoạt động sôi nổi của Skillcetera đang dần khép lại. Nhìn lại chặng đường vừa qua, sự đồng hành và dẫn dắt của Chị chính là niềm cảm hứng to lớn cho các thế hệ thành viên.
+                </div>
+                
+                <div class="message">
+                    Để đánh dấu cột mốc quan trọng này, cũng như vinh danh những nỗ lực trong suốt thời gian qua, Ban Tổ chức (BTC) xin trân trọng kính mời Chị đến tham dự buổi lễ đặc biệt:
+                </div>
+            </div>
+            
+            <div class="event-highlight" id="eventHighlight">
+                <div class="event-title">Gala Dinner & Year End Celebration</div>
+                <div class="event-tagline">"Cùng nhau tỏa sáng - Chào đón năm mới 2026"</div>
+                
+                <div class="event-details">
+                    <div class="detail-item" id="locationItem">
+                        <div class="detail-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="detail-text">
+                            <div class="detail-label">Địa điểm</div>
+                            <div class="detail-value">Hall B, Trường Đại học FPT</div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item" id="timeItem">
+                        <div class="detail-icon">
+                            <i class="far fa-calendar-alt"></i>
+                        </div>
+                        <div class="detail-text">
+                            <div class="detail-label">Thời gian</div>
+                            <div class="detail-value">13:30 - 18:00 | Chủ Nhật, ngày 11/01/2025</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="closing-message" id="closingMessage">
+                <div class="closing-text">
+                    Sự hiện diện của Chị không chỉ là niềm vinh hạnh cho CLB mà còn làm cho buổi tiệc thêm phần trọn vẹn và ấm cúng.
+                </div>
+                <div class="highlight-text">
+                    Rất mong được đón tiếp Chị tại buổi lễ!
+                </div>
+            </div>
+            
+            <div class="card-footer">
+                <div class="footer-text">Trân trọng</div>
+                <div class="club-name" id="clubName">SKILLCETERA</div>
+                <div style="color: #888; font-size: 0.9rem; margin-top: 15px;">Chào mừng năm mới 2026</div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="https://assets.mixkit.co/music/preview/mixkit-happy-celebration-567.mp3" type="audio/mpeg">
+        <source src="https://assets.mixkit.co/music/preview/mixkit-party-dance-501.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="fireworkSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-fireworks-show-audio-3061.mp3" type="audio/mpeg">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-achievement-bell-600.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="confettiSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-achievement-bell-600.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // ========== PHẦN PHÁO HOA ==========
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        let fireworks = [];
+        let particles = [];
+        
+        class Firework {
+            constructor(x, y, targetX, targetY) {
+                this.x = x;
+                this.y = y;
+                this.targetX = targetX;
+                this.targetY = targetY;
+                this.speed = 5;
+                this.velocity = { x: 0, y: 0 };
+                this.acceleration = { x: 0, y: 0 };
+                this.distanceToTarget = 0;
+                this.distanceTraveled = 0;
+                this.trail = [];
+                this.trailLength = 10;
+                this.color = `hsl(${Math.random() * 30 + 330}, 100%, 50%)`; // Màu hồng đậm
+                this.size = 3;
+                this.exploded = false;
+                
+                // Tính toán hướng bay
+                const dx = targetX - x;
+                const dy = targetY - y;
+                this.distanceToTarget = Math.sqrt(dx * dx + dy * dy);
+                this.velocity.x = dx / this.distanceToTarget * this.speed;
+                this.velocity.y = dy / this.distanceToTarget * this.speed;
+            }
+            
+            update() {
+                if (!this.exploded) {
+                    this.x += this.velocity.x;
+                    this.y += this.velocity.y;
+                    this.distanceTraveled += this.speed;
+                    
+                    // Lưu vị trí vào trail
+                    this.trail.push({ x: this.x, y: this.y });
+                    if (this.trail.length > this.trailLength) {
+                        this.trail.shift();
+                    }
+                    
+                    // Kiểm tra nếu đã đến đích
+                    if (this.distanceTraveled >= this.distanceToTarget) {
+                        this.explode();
+                    }
+                }
+            }
+            
+            explode() {
+                this.exploded = true;
+                
+                // Tạo âm thanh pháo hoa
+                if (musicEnabled) {
+                    const sound = document.getElementById('fireworkSound');
+                    sound.currentTime = 0;
+                    sound.volume = 0.5;
+                    sound.play().catch(e => console.log("Không thể phát âm thanh pháo hoa:", e));
+                }
+                
+                // Tạo các hạt pháo hoa
+                const particleCount = 100;
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push(new Particle(
+                        this.x,
+                        this.y,
+                        this.color
+                    ));
+                }
+            }
+            
+            draw() {
+                // Vẽ trail
+                for (let i = 0; i < this.trail.length; i++) {
+                    const point = this.trail[i];
+                    const alpha = i / this.trail.length;
+                    
+                    ctx.beginPath();
+                    ctx.arc(point.x, point.y, this.size * alpha, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color.replace('%)', `, ${alpha})`);
+                    ctx.fill();
+                }
+                
+                // Vẽ pháo hoa
+                if (!this.exploded) {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                    
+                    // Hiệu ứng sáng
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size * 3, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color.replace('%)', ', 0.2)');
+                    ctx.fill();
+                }
+            }
+        }
+        
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.velocity = {
+                    x: (Math.random() - 0.5) * 10,
+                    y: (Math.random() - 0.5) * 10
+                };
+                this.alpha = 1;
+                this.decay = Math.random() * 0.02 + 0.005;
+                this.size = Math.random() * 3 + 1;
+            }
+            
+            update() {
+                this.velocity.y += 0.1; // Trọng lực
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= this.decay;
+            }
+            
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+        
+        function animateFireworks() {
+            // Xóa canvas với độ trong suốt để tạo hiệu ứng mờ dần
+            ctx.fillStyle = 'rgba(248, 249, 250, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Cập nhật và vẽ pháo hoa
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                fireworks[i].update();
+                fireworks[i].draw();
+                
+                if (fireworks[i].exploded && fireworks[i].trail.length === 0) {
+                    fireworks.splice(i, 1);
+                }
+            }
+            
+            // Cập nhật và vẽ các hạt
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                
+                if (particles[i].alpha <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+            
+            requestAnimationFrame(animateFireworks);
+        }
+        
+        // Tạo pháo hoa ngẫu nhiên
+        function createRandomFirework() {
+            const x = Math.random() * canvas.width;
+            const y = canvas.height;
+            const targetX = Math.random() * canvas.width;
+            const targetY = Math.random() * canvas.height * 0.7;
+            
+            fireworks.push(new Firework(x, y, targetX, targetY));
+        }
+        
+        // Tạo pháo hoa tại vị trí cụ thể
+        function createFireworkAt(x, y) {
+            const startX = Math.random() * canvas.width;
+            const startY = canvas.height;
+            
+            fireworks.push(new Firework(startX, startY, x, y));
+        }
+        
+        // Tạo pháo hoa hình chữ P (viết tắt của Phương)
+        function createInitialFirework(x, y) {
+            const particleCount = 50;
+            
+            // Tạo các hạt theo hình chữ P
+            // Thanh dọc
+            for (let i = 0; i < particleCount/2; i++) {
+                const particleX = x - 20;
+                const particleY = y - 30 + (i * 60 / (particleCount/2));
+                particles.push(new Particle(particleX, particleY, `hsl(${Math.random() * 30 + 330}, 100%, 50%)`));
+            }
+            
+            // Nửa vòng tròn
+            for (let i = 0; i < particleCount/2; i++) {
+                const angle = Math.PI * (i / (particleCount/2));
+                const particleX = x - 20 + Math.cos(angle) * 20;
+                const particleY = y - 15 + Math.sin(angle) * 15;
+                particles.push(new Particle(particleX, particleY, `hsl(${Math.random() * 30 + 330}, 100%, 50%)`));
+            }
+        }
+        
+        // ========== CÁC CHỨC NĂNG TƯƠNG TÁC ==========
+        // Trạng thái các chức năng - MẶC ĐỊNH BẬT PHÁO HOA
+        let musicEnabled = false; // Mặc định tắt nhạc
+        let confettiEnabled = true;
+        let glitterEnabled = true;
+        
+        // Các nút điều khiển đơn giản
+        const soundToggle = document.getElementById('soundToggle');
+        const confettiToggle = document.getElementById('confettiToggle');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        
+        // Nút âm thanh
+        soundToggle.addEventListener('click', () => {
+            musicEnabled = !musicEnabled;
+            
+            if (musicEnabled) {
+                soundToggle.innerHTML = '<i class="fas fa-volume-up"></i>';
+                soundToggle.style.background = 'linear-gradient(135deg, #2196F3, #21CBF3)';
+                
+                // Phát nhạc nền
+                backgroundMusic.volume = 0.4;
+                backgroundMusic.play().catch(e => {
+                    console.log("Không thể phát nhạc, có thể do trình duyệt chặn:", e);
+                    alert("Trình duyệt đang chặn tự động phát nhạc. Vui lòng click vào trang để cho phép phát nhạc.");
+                    musicEnabled = false;
+                    soundToggle.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                    soundToggle.style.background = 'linear-gradient(135deg, #E91E63, #C2185B)';
+                });
+            } else {
+                soundToggle.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                soundToggle.style.background = 'linear-gradient(135deg, #E91E63, #C2185B)';
+                backgroundMusic.pause();
+            }
+        });
+        
+        // Nút confetti
+        confettiToggle.addEventListener('click', () => {
+            createConfetti();
+            if (musicEnabled) {
+                const sound = document.getElementById('confettiSound');
+                sound.currentTime = 0;
+                sound.volume = 0.5;
+                sound.play().catch(e => console.log("Không thể phát âm thanh confetti:", e));
+            }
+        });
+        
+        // ========== CÁC CHỨC NĂNG KHÁC ==========
+        // Tạo kim tuyến
+        function createGlitterParticles(count = 30) {
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('glitter-particle');
+                
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.width = `${Math.random() * 6 + 4}px`;
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                particle.style.animationDuration = `${Math.random() * 5 + 5}s`;
+                
+                document.body.appendChild(particle);
+                
+                setTimeout(() => {
+                    if (particle.parentNode) {
+                        particle.remove();
+                    }
+                }, 10000);
+            }
+        }
+        
+        // Tạo confetti (phiên bản hồng đậm rực rỡ)
+        function createConfetti() {
+            const colors = ['#E91E63', '#C2185B', '#880E4F', '#9C27B0', '#D81B60', '#F06292', '#EC407A'];
+            const confettiCount = 150;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '12px';
+                confetti.style.height = '12px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.top = '-20px';
+                confetti.style.zIndex = '9999';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.opacity = '0.9';
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                // Animation rơi
+                const duration = Math.random() * 2 + 1;
+                confetti.style.animation = `confettiFall ${duration}s linear forwards`;
+                
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    if (confetti.parentNode) {
+                        confetti.remove();
+                    }
+                }, 3000);
+            }
+        }
+        
+        // Tạo hoa đào rơi
+        function createFallingPeachBlossoms() {
+            const blossoms = ['🌸', '💮', '🌺', '🌷', '🌹', '🥀', '🌼', '🌻'];
+            const blossomCount = 20;
+            
+            for (let i = 0; i < blossomCount; i++) {
+                const blossom = document.createElement('div');
+                blossom.style.position = 'fixed';
+                blossom.style.fontSize = `${Math.random() * 20 + 20}px`;
+                blossom.style.left = `${Math.random() * 100}%`;
+                blossom.style.top = '-50px';
+                blossom.style.zIndex = '9999';
+                blossom.style.pointerEvents = 'none';
+                blossom.style.opacity = '0.8';
+                blossom.style.transform = `rotate(${Math.random() * 360}deg)`;
+                blossom.textContent = blossoms[Math.floor(Math.random() * blossoms.length)];
+                
+                // Animation rơi
+                const duration = Math.random() * 3 + 2;
+                blossom.style.animation = `confettiFall ${duration}s linear forwards`;
+                
+                document.body.appendChild(blossom);
+                
+                setTimeout(() => {
+                    if (blossom.parentNode) {
+                        blossom.remove();
+                    }
+                }, 5000);
+            }
+        }
+        
+        // ========== TƯƠNG TÁC VỚI CÁC PHẦN TỬ ==========
+        // Khi click vào các phần tử - MẶC ĐỊNH TẠO PHÁO HOA
+        document.getElementById('mainTitle').addEventListener('click', () => {
+            createFireworkAt(canvas.width / 2, canvas.height / 3);
+        });
+        
+        document.getElementById('recipient').addEventListener('click', () => {
+            createGlitterParticles(30);
+            createFallingPeachBlossoms();
+            const rect = document.getElementById('recipient').getBoundingClientRect();
+            createInitialFirework(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        });
+        
+        document.getElementById('eventHighlight').addEventListener('click', () => {
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => createRandomFirework(), i * 200);
+            }
+        });
+        
+        document.getElementById('locationItem').addEventListener('click', () => {
+            alert('📍 Địa điểm: Hall B, Trường Đại học FPT\n\n🚗 Chỉ đường: Sử dụng Google Maps để tìm đường đến địa điểm!');
+            createFireworkAt(canvas.width / 2, canvas.height / 2);
+        });
+        
+        document.getElementById('timeItem').addEventListener('click', () => {
+            alert('🗓️ Thời gian: 13:30 - 18:00\n📅 Ngày: Chủ Nhật, 11/01/2025\n\n⏰ Vui lòng có mặt trước 15 phút để check-in!');
+            createFireworkAt(canvas.width / 2, canvas.height / 2);
+        });
+        
+        document.getElementById('closingMessage').addEventListener('click', () => {
+            createConfetti();
+            createFallingPeachBlossoms();
+            if (musicEnabled) {
+                const sound = document.getElementById('confettiSound');
+                sound.currentTime = 0;
+                sound.volume = 0.5;
+                sound.play().catch(e => console.log("Không thể phát âm thanh confetti:", e));
+            }
+        });
+        
+        document.getElementById('clubName').addEventListener('click', () => {
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => createRandomFirework(), i * 100);
+            }
+        });
+        
+        // Kéo thả thiệp
+        const invitationCard = document.getElementById('invitationCard');
+        let isDragging = false;
+        let currentX;
+        let currentY;
+        let initialX;
+        let initialY;
+        let xOffset = 0;
+        let yOffset = 0;
+        
+        invitationCard.addEventListener('mousedown', dragStart);
+        invitationCard.addEventListener('touchstart', dragStart);
+        
+        document.addEventListener('mousemove', drag);
+        document.addEventListener('touchmove', drag);
+        
+        document.addEventListener('mouseup', dragEnd);
+        document.addEventListener('touchend', dragEnd);
+        
+        function dragStart(e) {
+            if (e.type === 'touchstart') {
+                initialX = e.touches[0].clientX - xOffset;
+                initialY = e.touches[0].clientY - yOffset;
+            } else {
+                initialX = e.clientX - xOffset;
+                initialY = e.clientY - yOffset;
+            }
+            
+            if (e.target === invitationCard) {
+                isDragging = true;
+            }
+        }
+        
+        function drag(e) {
+            if (isDragging) {
+                e.preventDefault();
+                
+                if (e.type === 'touchmove') {
+                    currentX = e.touches[0].clientX - initialX;
+                    currentY = e.touches[0].clientY - initialY;
+                } else {
+                    currentX = e.clientX - initialX;
+                    currentY = e.clientY - initialY;
+                }
+                
+                xOffset = currentX;
+                yOffset = currentY;
+                
+                invitationCard.style.transform = `translate(${currentX}px, ${currentY - 15}px) rotateX(2deg) rotateY(-1deg)`;
+            }
+        }
+        
+        function dragEnd() {
+            initialX = currentX;
+            initialY = currentY;
+            isDragging = false;
+            
+            // Trở về vị trí ban đầu với animation
+            setTimeout(() => {
+                invitationCard.style.transition = 'transform 0.5s ease';
+                invitationCard.style.transform = 'translateY(-15px) rotateX(2deg) rotateY(-1deg)';
+                
+                setTimeout(() => {
+                    invitationCard.style.transition = '';
+                }, 500);
+            }, 100);
+        }
+        
+        // Tạo pháo hoa khi click vào màn hình (ngoài thiệp)
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.invitation-card') && 
+                !e.target.closest('.sound-toggle') && 
+                !e.target.closest('.confetti-toggle')) {
+                createFireworkAt(e.clientX, e.clientY);
+            }
+        });
+        
+        // ========== KHỞI TẠO ==========
+        window.addEventListener('load', function() {
+            // Bắt đầu animation pháo hoa
+            animateFireworks();
+            
+            // Tạo kim tuyến ban đầu
+            createGlitterParticles(30);
+            
+            // Tạo pháo hoa ban đầu (MẶC ĐỊNH BẬT)
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => createRandomFirework(), i * 500);
+            }
+            
+            // Tạo hoa đào rơi ban đầu
+            setTimeout(() => {
+                createFallingPeachBlossoms();
+            }, 1000);
+            
+            // Ẩn overlay intro sau 3 giây
+            setTimeout(function() {
+                document.querySelector('.intro-overlay').style.display = 'none';
+                
+                // Hiệu ứng xuất hiện cho thiệp
+                const card = document.querySelector('.invitation-card');
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(50px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 1s ease, transform 1s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100);
+            }, 3000);
+            
+            // Tự động tạo pháo hoa định kỳ (MẶC ĐỊNH BẬT)
+            setInterval(() => {
+                createRandomFirework();
+            }, 2000);
+            
+            // Tự động tạo kim tuyến định kỳ
+            setInterval(() => {
+                if (glitterEnabled) {
+                    createGlitterParticles(10);
+                }
+            }, 5000);
+            
+            // Tự động tạo hoa đào rơi định kỳ
+            setInterval(() => {
+                createFallingPeachBlossoms();
+            }, 8000);
+        });
+        
+        // Cho phép trình duyệt phát nhạc sau khi người dùng tương tác
+        document.addEventListener('click', () => {
+            // Đây là một cách để vượt qua chính sách tự động phát của trình duyệt
+            if (musicEnabled) {
+                backgroundMusic.play().catch(e => {
+                    console.log("Cần tương tác để phát nhạc");
+                });
+            }
+        }, { once: true });
+        
+        // Responsive canvas
+        window.addEventListener('resize', function() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+        
+        // Thêm style cho confetti animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes confettiFall {
+                0% {
+                    transform: translateY(0) rotate(0deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
